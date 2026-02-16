@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Symptom Checker - GramaAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🏥 Symptom Checker</h1>
+
+    <form action="/symptom_result" method="POST">
+        <select name="symptom" class="dropdown">
+            <option value="fever">Fever</option>
+            <option value="cough">Cough</option>
+            <option value="stomach">Stomach Pain</option>
+        </select>
+
+        <br><br>
+
+        <button class="main-btn">Get Suggestion</button>
+    </form>
+
+    <br>
+    <a href="/" class="main-btn">⬅ Back</a>
+</div>
+
+</body>
+</html>
+

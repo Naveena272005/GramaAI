@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Water Safety - GramaAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>💧 Water Safety Check</h1>
+
+    <form action="/water_result" method="POST">
+        <select name="source" class="dropdown">
+            <option value="borewell">Borewell</option>
+            <option value="river">River</option>
+            <option value="lake">Lake</option>
+        </select>
+
+        <br><br>
+
+        <button class="main-btn">Check Water Safety</button>
+    </form>
+
+    <br>
+    <a href="/" class="main-btn">⬅ Back</a>
+</div>
+
+</body>
+</html>

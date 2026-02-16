@@ -1,0 +1,253 @@
+/* ================= LANGUAGE FONTS ================= */
+
+/* English font */
+body.english {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Tamil font */
+body.tamil {
+    font-family: 'Noto Sans Tamil', sans-serif;
+}
+
+/* ================= LANGUAGE SWITCH ================= */
+
+.lang-switch {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+}
+
+.lang-switch button {
+    padding: 6px 12px;
+    border: none;
+    background: #2c7be5;
+    color: white;
+    border-radius: 5px;
+    margin-left: 5px;
+    cursor: pointer;
+}
+
+.lang-switch button:hover {
+    background: #1a5ed8;
+}
+
+/* ================= BODY & BACKGROUND ================= */
+
+body {
+    margin: 0;
+    background: linear-gradient(-45deg, #d4f8e8, #b2f2d7, #c8facc, #e6fff5);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite, fadePage 0.6s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Background animation */
+@keyframes gradientShift {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Page fade animation */
+@keyframes fadePage {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ================= FLOATING LEAVES ================= */
+
+.leaf {
+    position: absolute;
+    font-size: 35px;
+    opacity: 0.20;
+    animation: floatUp linear infinite;
+}
+
+.leaf1 { left: 5%;  animation-duration: 20s; }
+.leaf2 { left: 25%; animation-duration: 25s; }
+.leaf3 { left: 50%; animation-duration: 22s; }
+.leaf4 { left: 70%; animation-duration: 18s; }
+.leaf5 { left: 90%; animation-duration: 24s; }
+
+@keyframes floatUp {
+    0% {
+        bottom: -50px;
+        transform: translateX(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateX(20px) rotate(180deg);
+    }
+    100% {
+        bottom: 110vh;
+        transform: translateX(-20px) rotate(360deg);
+    }
+}
+
+/* ================= MAIN CARD ================= */
+
+.container {
+    background: white;
+    padding: 50px;
+    border-radius: 25px;
+    width: 420px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0, 128, 0, 0.15);
+    animation: floatCard 4s ease-in-out infinite;
+    position: relative;
+    z-index: 10;
+}
+
+/* Floating card animation */
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+/* ================= HEADINGS ================= */
+
+h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: #1b5e20;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 16px;
+    font-weight: 400;
+    color: #4caf50;
+    margin-bottom: 30px;
+}
+
+/* ================= BUTTONS ================= */
+
+.main-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 15px 0;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #66bb6a, #43a047);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.main-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0,128,0,0.25);
+}
+
+/* Remove underline from links */
+a {
+    text-decoration: none;
+}
+
+/* ================= DROPDOWN ================= */
+
+.dropdown {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #c8e6c9;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+/* ================= RESULT BOX ================= */
+
+.result-box {
+    background: #f1fff4;
+    padding: 20px;
+    border-radius: 15px;
+    font-size: 15px;
+    margin-top: 20px;
+    border-left: 8px solid #4CAF50;
+    animation: fadePage 0.6s ease-in-out;
+}
+
+/* AQI Color Indicators */
+.result-box.green { border-left: 8px solid #2e7d32; }
+.result-box.orange { border-left: 8px solid #f9a825; }
+.result-box.red { border-left: 8px solid #c62828; }
+
+/* ================= AQI NUMBER ================= */
+
+.aqi-number {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    animation: floatCard 3s ease-in-out infinite; /* subtle floating */
+}
+
+/* ================= STATUS BADGE ================= */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Badge Colors */
+.status-badge.green { background-color: #2e7d32; }
+.status-badge.orange { background-color: #f9a825; }
+.status-badge.red { background-color: #c62828; }
+
+/* ================= AQI INFO BOX ================= */
+
+.aqi-box {
+    background: white;
+    padding: 30px;
+    margin: 20px auto;
+    width: 200px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.aqi-box h2 {
+    font-size: 48px;
+    color: #ff9800;
+    margin: 0;
+}
+
+.aqi-box p {
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 90%;
+        padding: 30px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .main-btn {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .result-box {
+        font-size: 14px;
+    }
+}

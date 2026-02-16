@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GramaAI</title>
+
+    <!-- Tamil + English Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="english">
+
+<!-- 🌿 Floating Leaves -->
+<div class="leaf leaf1">🌿</div>
+<div class="leaf leaf2">🍃</div>
+<div class="leaf leaf3">🌱</div>
+<div class="leaf leaf4">🌿</div>
+<div class="leaf leaf5">🍃</div>
+
+<!-- 🌍 Language Toggle -->
+<div class="lang-switch">
+    <button onclick="setLanguage('en')">English</button>
+    <button onclick="setLanguage('ta')">தமிழ்</button>
+</div>
+
+<div class="container">
+
+    <h1 id="title">🌾 GramaAI</h1>
+    <h2 id="subtitle">Village Health & Environment Assistant</h2>
+
+    <div class="button-container">
+        <a href="/air"><button class="main-btn" id="air">🌬 Check Air Quality</button></a>
+        <a href="/water"><button class="main-btn" id="water">💧 Check Water Safety</button></a>
+        <a href="/symptom"><button class="main-btn" id="symptom">🏥 Symptom Checker</button></a>
+    </div>
+
+    <p class="footer" id="footer">
+        Voice Support Available 🎤 | Tamil Friendly 🇮🇳
+    </p>
+
+</div>
+
+<script>
+function setLanguage(lang) {
+    const body = document.body;
+
+    if(lang === "ta") {
+        body.className = "tamil";
+
+        document.getElementById("subtitle").innerText =
+            "கிராம சுகாதாரம் மற்றும் சுற்றுச்சூழல் உதவியாளர்";
+
+        document.getElementById("air").innerText = "🌬 காற்று தரம் பார்க்க";
+        document.getElementById("water").innerText = "💧 நீர் பாதுகாப்பு பார்க்க";
+        document.getElementById("symptom").innerText = "🏥 அறிகுறி பரிசோதனை";
+
+        document.getElementById("footer").innerText =
+            "குரல் ஆதரவு உள்ளது 🎤 | தமிழ் நட்பு 🇮🇳";
+    }
+    else {
+        body.className = "english";
+
+        document.getElementById("subtitle").innerText =
+            "Village Health & Environment Assistant";
+
+        document.getElementById("air").innerText = "🌬 Check Air Quality";
+        document.getElementById("water").innerText = "💧 Check Water Safety";
+        document.getElementById("symptom").innerText = "🏥 Symptom Checker";
+
+        document.getElementById("footer").innerText =
+            "Voice Support Available 🎤 | Tamil Friendly 🇮🇳";
+    }
+}
+</script>
+
+</body>
+</html>
+

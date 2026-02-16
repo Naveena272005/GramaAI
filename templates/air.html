@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Air Quality</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="english">
+
+<!-- 🌍 Language Toggle -->
+<div class="lang-switch">
+    <button onclick="setLanguage('en')">English</button>
+    <button onclick="setLanguage('ta')">தமிழ்</button>
+</div>
+
+<div class="container">
+
+    <h1 id="title">🌬 Air Quality Check</h1>
+
+    <p id="desc">
+        Click below to check the current air quality and health advice.
+    </p>
+
+    <!-- FORM connects to backend -->
+    <form action="/air_result" method="POST">
+        <button class="main-btn" id="checkBtn">Check Air Quality</button>
+    </form>
+
+    <br>
+    <a href="/" class="main-btn" id="backBtn">⬅ Back</a>
+
+</div>
+
+<script>
+function setLanguage(lang) {
+    const body = document.body;
+
+    if(lang === "ta") {
+        body.className = "tamil";
+
+        document.getElementById("title").innerText =
+            "🌬 காற்று தரத்தை சரிபார்க்க";
+
+        document.getElementById("desc").innerText =
+            "காற்றின் தரம் மற்றும் சுகாதார ஆலோசனையை பார்க்க கீழே அழுத்தவும்.";
+
+        document.getElementById("checkBtn").innerText =
+            "காற்று தரம் பார்க்க";
+
+        document.getElementById("backBtn").innerText =
+            "⬅ திரும்பிச் செல்லவும்";
+    }
+    else {
+        body.className = "english";
+
+        document.getElementById("title").innerText =
+            "🌬 Air Quality Check";
+
+        document.getElementById("desc").innerText =
+            "Click below to check the current air quality and health advice.";
+
+        document.getElementById("checkBtn").innerText =
+            "Check Air Quality";
+
+        document.getElementById("backBtn").innerText =
+            "⬅ Back";
+    }
+}
+</script>
+
+</body>
+</html>
+
+
